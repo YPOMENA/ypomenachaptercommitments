@@ -37,14 +37,15 @@ const LABELS_FULL = [
   "Chapter Charter signed", "Chapter Bylaws updated", "Strategic Plan updated",
   "Core officer roles elected by Nov 1", "Core officer roles trained",
   "Chapter representative attended RBM", "Chapter Conduct Committee identified",
-  "Chapter Manager attended CMW (current or last 3 FY)", "Chapter hosted events per learning calendar",
+  "Chapter Manager Workshop commitment", "Chapter hosted events per learning calendar",
   "% of forums with a trained moderator", "% of members forum trained",
   "Forum data verified", "Chapter membership verified", "Minimum number of members met",
 ];
 
-/* prev = score as of the 16 Oct 2026 snapshot, for the vs.-last-update tooltip */
+/* Current data from the Chapter Commitments workbook exported 2026-12-07 22:57:12 PST.
+   prev = score as of the 16 Oct 2026 comparison snapshot. */
+const CURRENT_SNAPSHOT_DATE = "8 December 2026";
 const ALL_DATA = [
-  { n: "YPO Emirates Integrated", t: "YPO", s: 14, prev: 14, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Gold Lebanon", t: "YPO Gold", s: 14, prev: 14, g: 1, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Khaleej Integrated", t: "YPO", s: 14, prev: 14, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Levant Integrated", t: "YPO", s: 14, prev: 13, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
@@ -53,22 +54,23 @@ const ALL_DATA = [
   { n: "YPO Olive MENA Regional Integrated", t: "YPO", s: 14, prev: 13, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Pakistan", t: "YPO", s: 14, prev: 12, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Bahrain Integrated", t: "YPO", s: 13, prev: 12, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
-  { n: "YPO Cairo Integrated", t: "YPO", s: 13, prev: 12, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1] },
   { n: "YPO Dubai Downtown Integrated", t: "YPO", s: 13, prev: 12, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1] },
+  { n: "YPO Emirates Integrated", t: "YPO", s: 13, prev: 14, v: [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Gold Pakistan", t: "YPO Gold", s: 13, prev: 13, g: 1, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+  { n: "YPO Iraq Integrated", t: "YPO", s: 13, prev: 11, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
   { n: "YPO MENA Gulf Regional Integrated", t: "YPO", s: 13, prev: 13, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
-  { n: "YPO Saudi", t: "YPO", s: 13, prev: 13, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
+  { n: "YPO Palestine Integrated", t: "YPO", s: 13, prev: 11, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
   { n: "YPO Tunisia Integrated", t: "YPO", s: 13, prev: 12, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1] },
   { n: "YPO UAE Integrated", t: "YPO", s: 13, prev: 12, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
+  { n: "YPO Cairo Integrated", t: "YPO", s: 12, prev: 12, v: [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1] },
   { n: "YPO Capital Pakistan Integrated", t: "YPO", s: 12, prev: 12, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
   { n: "YPO Dubai Integrated", t: "YPO", s: 12, prev: 11, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1] },
   { n: "YPO Indus Integrated", t: "YPO", s: 12, prev: 11, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
-  { n: "YPO Iraq Integrated", t: "YPO", s: 12, prev: 11, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1] },
   { n: "YPO Jordan Integrated", t: "YPO", s: 12, prev: 11, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1] },
   { n: "YPO Lebanon", t: "YPO", s: 12, prev: 12, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
   { n: "YPO Oman Integrated", t: "YPO", s: 12, prev: 11, v: [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1] },
-  { n: "YPO Palestine Integrated", t: "YPO", s: 12, prev: 11, v: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1] },
   { n: "YPO Qatar Integrated", t: "YPO", s: 12, prev: 11, v: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1] },
+  { n: "YPO Saudi", t: "YPO", s: 12, prev: 13, v: [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
   { n: "YPO Kuwait Integrated", t: "YPO", s: 11, prev: 10, v: [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1] },
   { n: "YPO Gold Saudi", t: "YPO Gold", s: 9, prev: 8, g: 1, v: [0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1] },
 ];
@@ -266,7 +268,7 @@ export default function App() {
           Chapter Commitments by Status
         </h1>
         <p style={{ fontSize: 13.5, color: MUTED, marginTop: 10, marginBottom: 18 }}>
-          Commitment fulfilment across all MENA chapters · {year === "current" ? "As of 3 November 2026" : year === "previous" ? "As of 16 October 2026" : "16 October 2026 → 3 November 2026"}
+          Commitment fulfilment across all MENA chapters · {year === "current" ? `As of ${CURRENT_SNAPSHOT_DATE}` : year === "previous" ? "As of 16 October 2026" : `16 October 2026 → ${CURRENT_SNAPSHOT_DATE}`}
         </p>
 
         <div className="no-print" style={{ display: "inline-flex", background: "#fff", border: `1px solid ${CARD_BORDER}`, borderRadius: 10, padding: 4, gap: 2 }}>
@@ -296,7 +298,7 @@ export default function App() {
         )}
         {year === "compare" && (
           <div style={{ marginTop: 12, fontSize: 12, color: AMBER_TEXT, background: AMBER_PALE, display: "inline-block", padding: "6px 12px", borderRadius: 8 }}>
-            Comparing the 16 October 2026 snapshot to today, 3 November 2026 — both within FY 2026–27.
+            Comparing the 16 October 2026 and {CURRENT_SNAPSHOT_DATE} snapshots for FY 2026–27.
           </div>
         )}
       </div>
